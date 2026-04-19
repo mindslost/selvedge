@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "selvedge"
+version = "0.1.0"
+description = "A terminal-based task management application."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer[all]",
+    "textual",
+    "shortuuid",
+    "mcp",
+    "fastmcp",
+]
+
+[project.scripts]
+slv = "selvedge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/selvedge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
